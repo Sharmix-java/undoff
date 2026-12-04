@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090609">
+  <meta name="description" content="UNDOFF — личная тренировочная панель и визуальная лаборатория.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>UNDOFF // Command Center</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090609;--panel:#120b11;--panel2:#190d17;--line:#3a172c;--red:#ff285d;--red2:#a90e3b;--pink:#ff7398;--blue:#8ba9ff;--muted:#9c8793;--text:#f8edf2;--green:#69e0b1;--shadow:0 12px 36px #0008}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#4a0b2a55,transparent 38%),radial-gradient(ellipse at -10% 55%,#26103b44,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:244px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+    aside{border-right:1px solid var(--line);padding:26px 17px;background:#090609d9;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+    .brand{display:flex;align-items:center;gap:12px;padding:3px 8px 30px}.brand-mark{width:38px;height:38px;border:1px solid var(--red);border-radius:12px;display:grid;place-items:center;color:var(--red);font-weight:900;font-size:19px;box-shadow:0 0 22px #ff285d33}.brand strong{letter-spacing:3px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:1px}
+    .nav-label{color:#775b69;font-size:10px;letter-spacing:2px;padding:0 11px;margin:12px 0 9px}.nav{display:grid;gap:6px}.nav button{background:transparent;border:1px solid transparent;text-align:left;padding:12px 13px;border-radius:11px;color:#b9a5af;display:flex;align-items:center;gap:12px;transition:.2s}.nav button .ico{width:20px;text-align:center;color:var(--pink)}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#4b102b88,#1b0c18);border-color:#69203e;color:#fff;box-shadow:inset 2px 0 var(--red)}.side-bottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;background:#120a11}.status{display:flex;align-items:center;gap:8px;color:#bcaab4;font-size:11px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+    main{padding:27px clamp(16px,4vw,48px) 90px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--pink);text-transform:uppercase}.topbar h1{font-size:clamp(23px,3vw,31px);letter-spacing:1px;margin:3px 0 0}.top-right{display:flex;align-items:center;gap:10px}.chip{border:1px solid var(--line);background:#160c14;border-radius:99px;padding:8px 12px;color:#cdb9c4;font-size:11px}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#ff285d,#641337);display:grid;place-items:center;font-weight:800}
+    .page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .hero{border:1px solid #6c1a3b;border-radius:19px;padding:clamp(20px,4vw,34px);background:linear-gradient(115deg,#311023 0%,#180d19 53%,#10101b 100%);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ff285d33;border-radius:50%;right:-60px;top:-105px;box-shadow:0 0 0 25px #ff285d08,0 0 0 55px #ff285d06}.hero h2{font-size:clamp(23px,4vw,34px);margin:7px 0 8px;max-width:560px;line-height:1.15}.hero p{color:#c3aeb9;max-width:570px;margin:0 0 20px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #77203e;border-radius:10px;padding:10px 15px;background:#210e1a;color:#fcebf1;font-weight:650}.btn.primary{background:linear-gradient(135deg,#ff285d,#bd1648);border-color:#ff4774;box-shadow:0 5px 22px #ff285d35}.btn.ghost{background:#ffffff08;border-color:#593047}.btn:active{transform:scale(.98)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.section-head h3{margin:0;font-size:15px;letter-spacing:.5px}.section-head span{font-size:11px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#170d16,#100a10);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat{grid-column:span 3}.stat .label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.stat .value{font-size:27px;font-weight:800;margin:7px 0 1px}.stat .hint{font-size:10px;color:var(--pink)}.wide{grid-column:span 7}.narrow{grid-column:span 5}.half{grid-column:span 6}.full{grid-column:span 12}
+    .mini-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}.mini-title small{font-weight:400;color:var(--muted)}.activity{display:grid;gap:12px}.activity-row{display:flex;justify-content:space-between;gap:12px;color:#d9c8d1;font-size:12px}.activity-row span:last-child{color:var(--muted)}.bar{height:7px;background:#301522;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red2),var(--pink));border-radius:20px}
+    .page-intro{margin:0 0 19px;color:var(--muted);max-width:720px}.page-title{font-size:22px;margin:0 0 4px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#c8b3bf}.field input,.field select,.field textarea{width:100%;background:#0b080c;border:1px solid #4a2338;color:var(--text);border-radius:9px;padding:11px;outline:none}.field textarea{min-height:95px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff285d18}
+    .trainer-box{min-height:300px;position:relative;overflow:hidden;background:radial-gradient(circle at center,#241022,#0a080d 70%);border:1px solid #56213c;border-radius:15px;display:grid;place-items:center;text-align:center;padding:20px}.target{position:absolute;width:46px;height:46px;border:2px solid #ff7195;border-radius:50%;background:#ff285d22;box-shadow:0 0 0 7px #ff285d18,0 0 22px #ff285d77;display:none}.target:after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--red)}.trainer-center h3{margin:0 0 5px}.trainer-center p{color:var(--muted);margin:0 0 14px}.timer{font-size:38px;font-weight:800;color:var(--pink);font-variant-numeric:tabular-nums}.scoreline{display:flex;justify-content:center;gap:25px;margin-top:12px;color:#cdb9c4;font-size:12px}
+    .upload{border:1px dashed #71314e;border-radius:14px;padding:25px;text-align:center;background:#120b12}.upload input{max-width:100%;margin-top:12px}.preview{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;margin-top:14px;display:none;border:1px solid var(--line)}.note-list{display:grid;gap:9px;margin-top:12px}.note{background:#0e090e;border:1px solid #321a2a;border-radius:10px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;gap:12px}.note small{color:var(--muted)}
+    .skin-preview{min-height:245px;border-radius:15px;border:1px solid #4a2038;background:radial-gradient(ellipse at 50% 80%,#3b1229,#0d0910 70%);display:grid;place-items:center;overflow:hidden;padding:18px}.weapon{width:min(90%,440px);height:85px;position:relative;transform:rotate(-8deg);filter:drop-shadow(0 15px 13px #000b)}.weapon-body{position:absolute;left:8%;top:24px;width:75%;height:34px;background:var(--skin,#d42b58);border:2px solid #ff9ab3;border-radius:5px 15px 8px 4px;box-shadow:inset 0 -8px #0003}.weapon-body:before{content:"";position:absolute;left:22%;top:-13px;width:46%;height:13px;background:#28202a;border:1px solid #78606c;border-radius:4px 4px 0 0}.weapon-body:after{content:"";position:absolute;right:-28%;top:11px;width:29%;height:9px;background:#77717b;border:1px solid #c1aab5;border-radius:2px}.weapon-grip{position:absolute;left:34%;top:49px;width:27px;height:35px;background:#30222b;transform:skew(-13deg);border-radius:0 0 5px 5px;border:1px solid #70505f}.weapon-stock{position:absolute;left:0;top:27px;width:13%;height:27px;background:#3a2833;border-radius:5px 0 0 5px}.weapon-label{font-size:11px;color:#d6b7c5;letter-spacing:2px;margin-top:8px}
+    .swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:31px;height:31px;border-radius:9px;border:2px solid #ffffff44}.swatch.selected{outline:2px solid white;outline-offset:3px}.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #2c1725;color:#d8c6cf}.toggle input{accent-color:var(--red);width:18px;height:18px}
+    .empty{color:var(--muted);font-size:12px;padding:10px 0}.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#27101e;border:1px solid #8e2c50;padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:20;display:none}
+    .mobile-nav{display:none}
+    @media(max-width:850px){.app{grid-template-columns:1fr}aside{display:none}main{padding:20px 15px 100px}.stat{grid-column:span 6}.wide,.narrow,.half{grid-column:span 12}.topbar{margin-bottom:20px}.mobile-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:10;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#0b070deF;border-top:1px solid #4a1b34;justify-content:space-around;backdrop-filter:blur(16px)}.mobile-nav button{background:none;border:0;color:#9e8793;font-size:9px;display:grid;gap:3px;justify-items:center;min-width:52px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--pink)}.chip{display:none}}
+    @media(min-width:851px){.mobile-nav{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="brand-mark">U</div><div><strong>UNDOFF</strong><small>COMMAND CENTER</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav" id="sideNav">
+      <button class="active" data-page="dashboard"><span class="ico">⌂</span>Главная</button>
+      <button data-page="trainer"><span class="ico">◎</span>Aim Trainer</button>
+      <button data-page="visual"><span class="ico">▧</span>Visual Lab</button>
+      <button data-page="skins"><span class="ico">◇</span>Skin Studio</button>
+      <button data-page="stats"><span class="ico">▥</span>Статистика</button>
+      <button data-page="settings"><span class="ico">⚙</span>Настройки</button>
+    </nav>
+    <div class="side-bottom"><div class="status"><i class="dot"></i> Локальный режим активен</div><div style="font-size:10px;color:#806b77;margin-top:8px">Данные хранятся на этом устройстве</div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><div class="eyebrow">PERSONAL TRAINING SYSTEM / 01</div><h1 id="pageHeading">COMMAND CENTER</h1></div><div class="top-right"><span class="chip">● OFFLINE READY</span><div class="avatar" id="avatar">U</div></div></header>
+
+    <section class="page active" id="dashboard">
+      <div class="hero"><div class="eyebrow">WELCOME BACK, <span id="welcomeName">PLAYER</span></div><h2>Твоя зона тренировок.<br>Твой собственный контроль.</h2><p>Тренируй реакцию, разбирай свои скриншоты, сохраняй заметки и собирай визуальные пресеты — всё в одном месте.</p><div class="actions"><button class="btn primary" data-go="trainer">Запустить тренировку ↗</button><button class="btn ghost" data-go="visual">Открыть Visual Lab</button></div></div>
+      <div class="section-head"><h3>ОБЗОР СИСТЕМЫ</h3><span>Твои локальные показатели</span></div>
+      <div class="grid">
+        <div class="card stat"><div class="label">Тренировки</div><div class="value" id="dashSessions">0</div><div class="hint">всего завершено</div></div>
+        <div class="card stat"><div class="label">Попадания</div><div class="value" id="dashHits">0</div><div class="hint">в Aim Trainer</div></div>
+        <div class="card stat"><div class="label">Точность</div><div class="value" id="dashAccuracy">—</div><div class="hint">средний результат</div></div>
+        <div class="card stat"><div class="label">Заметки</div><div class="value" id="dashNotes">0</div><div class="hint">сохранено локально</div></div>
+        <div class="card wide"><div class="mini-title">Последняя активность <small>RECENT</small></div><div class="activity" id="recentActivity"><div class="empty">Пока нет активности. Запусти первую тренировку.</div></div></div>
+        <div class="card narrow"><div class="mini-title">Цель на сегодня <small>DAILY GOAL</small></div><div style="font-size:26px;font-weight:800" id="goalValue">0 / 3</div><div class="bar"><i id="goalBar" style="width:0%"></i></div><p style="font-size:11px;color:var(--muted);margin:12px 0 0">Заверши 3 короткие тренировки, чтобы выполнить цель.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="trainer">
+      <h2 class="page-title">Aim Trainer</h2><p class="page-intro">Отдельная мини-игра для тренировки реакции и точности касаний. Не подключается к Standoff 2 и не влияет на игровой процесс.</p>
+      <div class="grid">
+        <div class="card full"><div class="mini-title">REACTION RANGE <small>30 SECOND SESSION</small></div><div class="trainer-box" id="trainerBox"><div class="trainer-center" id="trainerCenter"><div class="eyebrow">READY WHEN YOU ARE</div><h3>Проверь свою реакцию</h3><p>Нажимай на появляющиеся цели до конца таймера.</p><button class="btn primary" id="startTrainer">Начать тренировку</button></div><button class="target" id="target" aria-label="Цель"></button></div><div class="scoreline"><span>Время: <b id="timer">30</b> сек</span><span>Попадания: <b id="hits">0</b></span><span>Промахи: <b id="misses">0</b></span></div></div>
+        <div class="card half"><div class="mini-title">ПАРАМЕТРЫ</div><div class="field"><label>Длительность</label><select id="duration"><option value="30">30 секунд</option><option value="45">45 секунд</option><option value="60">60 секунд</option></select></div><div class="field"><label>Размер цели</label><select id="targetSize"><option value="46">Обычный</option><option value="58">Крупный</option><option value="34">Маленький</option></select></div></div>
+        <div class="card half"><div class="mini-title">ПОСЛЕДНИЙ РЕЗУЛЬТАТ</div><div class="value" style="font-size:30px" id="lastAccuracy">—</div><div class="hint">точность последней сессии</div><p style="color:var(--muted);font-size:11px">Точность считается по попаданиям и промахам в этой мини-игре.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="visual">
+      <h2 class="page-title">Visual Lab</h2><p class="page-intro">Загрузи свой скриншот, чтобы посмотреть его здесь и сохранить личные заметки. Анализируются только видимые на изображении детали — скрытые игровые данные не считываются.</p>
+      <div class="grid">
+        <div class="card wide"><div class="mini-title">SCREENSHOT VIEWER <small>LOCAL PREVIEW</small></div><div class="upload"><div style="font-size:25px">▧</div><b>Добавить изображение</b><div style="font-size:11px;color:var(--muted)">Выбери скриншот из «Фото» или «Файлов» на iPhone</div><input id="imageInput" type="file" accept="image/*"><img class="preview" id="imagePreview" alt="Предпросмотр скриншота"></div></div>
+        <div class="card narrow"><div class="mini-title">QUICK NOTES</div><div class="field"><label>Заметка к разбору</label><textarea id="noteInput" placeholder="Например: проверить позицию прицела, запомнить удачный раунд..."></textarea></div><button class="btn primary" id="saveNote">Сохранить заметку</button><div class="note-list" id="noteList"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="skins">
+      <h2 class="page-title">Skin Studio</h2><p class="page-intro">Офлайн-конструктор цветовых идей. Это абстрактный визуальный макет, он не меняет скины или файлы игры.</p>
+      <div class="grid">
+        <div class="card half"><div class="mini-title">PREVIEW WORKBENCH <small>CONCEPT 01</small></div><div class="skin-preview"><div><div class="weapon"><div class="weapon-stock"></div><div class="weapon-body" id="weaponBody"></div><div class="weapon-grip"></div></div><div class="weapon-label" id="skinLabel">CRIMSON VEIL</div></div></div><div class="field"><label>Название пресета</label><input id="skinName" maxlength="24" value="CRIMSON VEIL"></div><div class="field"><label>Цвет корпуса</label><div class="swatches" id="swatches"><button class="swatch selected" data-color="#d42b58" style="background:#d42b58"></button><button class="swatch" data-color="#3867b7" style="background:#3867b7"></button><button class="swatch" data-color="#4a9b79" style="background:#4a9b79"></button><button class="swatch" data-color="#b68b38" style="background:#b68b38"></button><button class="swatch" data-color="#8d5ab7" style="background:#8d5ab7"></button><button class="swatch" data-color="#d5d0d5" style="background:#d5d0d5"></button></div></div><button class="btn primary" id="saveSkin">Сохранить пресет</button></div>
+        <div class="card half"><div class="mini-title">MY PRESETS <small id="presetCount">0 SAVED</small></div><div id="presetList" class="note-list"><div class="empty">Сохранённых пресетов пока нет.</div></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="stats">
+      <h2 class="page-title">Статистика</h2><p class="page-intro">История тренировок, собранная этим приложением на текущем устройстве.</p>
+      <div class="grid">
+        <div class="card stat"><div class="label">Сессии</div><div class="value" id="statSessions">0</div></div><div class="card stat"><div class="label">Попадания</div><div class="value" id="statHits">0</div></div><div class="card stat"><div class="label">Промахи</div><div class="value" id="statMisses">0</div></div><div class="card stat"><div class="label">Средняя точность</div><div class="value" id="statAccuracy">—</div></div>
+        <div class="card full"><div class="mini-title">ИСТОРИЯ СЕССИЙ <small>NEWEST FIRST</small></div><div id="sessionHistory" class="activity"><div class="empty">Здесь появятся результаты после тренировок.</div></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="settings">
+      <h2 class="page-title">Настройки</h2><p class="page-intro">Персональные параметры интерфейса и локальных данных.</p>
+      <div class="grid">
+        <div class="card half"><div class="mini-title">ПРОФИЛЬ</div><div class="field"><label>Никнейм</label><input id="nickname" maxlength="18" placeholder="PLAYER"></div><button class="btn primary" id="saveProfile">Сохранить профиль</button></div>
+        <div class="card half"><div class="mini-title">ПОВЕДЕНИЕ</div><label class="toggle">Звуковые сигналы <input type="checkbox" id="soundToggle"></label><label class="toggle">Вибрация при попадании <input type="checkbox" id="vibrateToggle"></label><label class="toggle">Подтверждать очистку <input type="checkbox" id="confirmToggle" checked></label></div>
+        <div class="card full"><div class="mini-title">ДАННЫЕ И ПРИВАТНОСТЬ</div><p style="color:var(--muted);font-size:12px">Профиль, результаты Aim Trainer, заметки и пресеты хранятся в локальном хранилище браузера на этом устройстве. Они не отправляются на сервер. Очистка данных необратима.</p><button class="btn ghost" id="exportData">Экспортировать данные JSON</button> <button class="btn" id="clearData" style="border-color:#a52a4d;color:#ff8aa8">Очистить локальные данные</button></div>
+        <div class="card full"><div class="mini-title">ABOUT UNDOFF <small>BUILD 0.2.0</small></div><div class="status"><i class="dot"></i> PWA интерфейс готов к установке</div><p style="font-size:11px;color:var(--muted)">UNDOFF — самостоятельная тренировочная и визуальная панель. Не модифицирует Standoff 2, не читает память игры и не обходит античит.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-page="dashboard"><span>⌂</span>Главная</button><button data-page="trainer"><span>◎</span>Тренер</button><button data-page="visual"><span>▧</span>Visual</button><button data-page="skins"><span>◇</span>Скины</button><button data-page="stats"><span>▥</span>Статы</button><button data-page="settings"><span>⚙</span>Ещё</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const defaults={name:"PLAYER",sessions:[],notes:[],presets:[],sound:false,vibrate:false,confirm:true};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem("undoff-data")||"{}")}}catch(e){data={...defaults}}
+function save(){localStorage.setItem("undoff-data",JSON.stringify(data));renderAll()}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2200)}
+const titles={dashboard:"COMMAND CENTER",trainer:"AIM TRAINER",visual:"VISUAL LAB",skins:"SKIN STUDIO",stats:"STATISTICS",settings:"SETTINGS"};
+function go(page){$$(".page").forEach(p=>p.classList.toggle("active",p.id===page));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#pageHeading").textContent=titles[page]||"UNDOFF";window.scrollTo({top:0,behavior:"smooth"})}
+$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));$$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function avg(){if(!data.sessions.length)return null;return Math.round(data.sessions.reduce((a,s)=>a+s.acc,0)/data.sessions.length)}
+function renderAll(){
+ const hits=data.sessions.reduce((a,s)=>a+s.hits,0),miss=data.sessions.reduce((a,s)=>a+s.misses,0),accuracy=hits+miss?Math.round(hits/(hits+miss)*100):null;
+ $("#welcomeName").textContent=data.name||"PLAYER";$("#avatar").textContent=(data.name||"U")[0].toUpperCase();
+ $("#dashSessions").textContent=data.sessions.length;$("#dashHits").textContent=hits;$("#dashAccuracy").textContent=accuracy===null?"—":accuracy+"%";$("#dashNotes").textContent=data.notes.length;
+ $("#goalValue").textContent=Math.min(3,data.sessions.filter(s=>new Date(s.date).toDateString()===new Date().toDateString()).length)+" / 3";$("#goalBar").style.width=Math.min(100,data.sessions.filter(s=>new Date(s.date).toDateString()===new Date().toDateString()).length/3*100)+"%";
+ $("#statSessions").textContent=data.sessions.length;$("#statHits").textContent=hits;$("#statMisses").textContent=miss;$("#statAccuracy").textContent=accuracy===null?"—":accuracy+"%";
+ const recent=[...data.sessions].slice(-3).reverse();$("#recentActivity").innerHTML=recent.length?recent.map(s=>`<div class="activity-row"><span>◎ Aim Trainer · ${s.hits} попаданий</span><span>${new Date(s.date).toLocaleDateString("ru-RU")} · ${s.acc}%</span></div>`).join(""):'<div class="empty">Пока нет активности. Запусти первую тренировку.</div>';
+ $("#sessionHistory").innerHTML=data.sessions.length?[...data.sessions].reverse().map((s,i)=>`<div class="activity-row"><span>Сессия #${data.sessions.length-i} · ${s.hits} попаданий / ${s.misses} промахов</span><span>${new Date(s.date).toLocaleString("ru-RU")} · ${s.acc}%</span></div>`).join(""):'<div class="empty">Здесь появятся результаты после тренировок.</div>';
+ $("#noteList").innerHTML=data.notes.length?data.notes.slice().reverse().map((n,i)=>`<div class="note"><span>${escapeHtml(n.text)}<br><small>${new Date(n.date).toLocaleString("ru-RU")}</small></span><button class="delete-note" data-index="${data.notes.length-1-i}" aria-label="Удалить заметку">×</button></div>`).join(""):'<div class="empty">Заметок пока нет.</div>';
+ $$(".delete-note").forEach(b=>b.onclick=()=>{data.notes.splice(+b.dataset.index,1);save()});
+ $("#presetCount").textContent=data.presets.length+" SAVED";
+ $("#presetList").innerHTML=data.presets.length?data.presets.slice().reverse().map((p,i)=>`<div class="note"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${p.color};margin-right:7px"></i>${escapeHtml(p.name)}</span><button class="delete-preset" data-index="${data.presets.length-1-i}">×</button></div>`).join(""):'<div class="empty">Сохранённых пресетов пока нет.</div>';
+ $$(".delete-preset").forEach(b=>b.onclick=()=>{data.presets.splice(+b.dataset.index,1);save()});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let running=false,remaining=30,hits=0,misses=0,tick=null;
+function moveTarget(){const box=$("#trainerBox"),t=$("#target"),size=+$ ("#targetSize").value;const maxX=Math.max(0,box.clientWidth-size-20),maxY=Math.max(0,box.clientHeight-size-20);t.style.width=size+"px";t.style.height=size+"px";t.style.left=(10+Math.random()*maxX)+"px";t.style.top=(10+Math.random()*maxY)+"px";t.style.display="block"}
+function endTraining(){running=false;clearInterval(tick);$("#target").style.display="none";const total=hits+misses,acc=total?Math.round(hits/total*100):0;$("#trainerCenter").innerHTML=`<div class="eyebrow">SESSION COMPLETE</div><div class="timer">${acc}%</div><h3>Тренировка завершена</h3><p>Попадания: ${hits} · Промахи: ${misses}</p><button class="btn primary" id="again">Ещё раз</button>`;$("#again").onclick=startTraining;$("#lastAccuracy").textContent=acc+"%";data.sessions.push({hits,misses,acc,date:new Date().toISOString()});save();toast("Результат тренировки сохранён")}
+function startTraining(){if(running)return;running=true;remaining=+$ ("#duration").value;hits=0;misses=0;$("#timer").textContent=remaining;$("#hits").textContent=0;$("#misses").textContent=0;$("#trainerCenter").innerHTML='<div class="eyebrow">SESSION IN PROGRESS</div><h3>Целься и нажимай</h3><p>Следи за таймером</p>';moveTarget();tick=setInterval(()=>{remaining--;$("#timer").textContent=remaining;if(remaining<=0)endTraining()},1000)}
+$("#startTrainer").onclick=startTraining;$("#target").onclick=e=>{if(!running)return;e.stopPropagation();hits++;$("#hits").textContent=hits;if(data.vibrate&&navigator.vibrate)navigator.vibrate(15);if(data.sound){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=620;g.gain.value=.04;o.start();o.stop(c.currentTime+.06)}catch(e){}}moveTarget()};
+$("#trainerBox").onclick=e=>{if(running&&e.target.id==="trainerBox"){misses++;$("#misses").textContent=misses}};
+$("#imageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/"))return toast("Выбери файл изображения");const url=URL.createObjectURL(f);$("#imagePreview").src=url;$("#imagePreview").style.display="block";toast("Изображение открыто локально")};
+$("#saveNote").onclick=()=>{const text=$("#noteInput").value.trim();if(!text)return toast("Сначала напиши заметку");data.notes.push({text,date:new Date().toISOString()});$("#noteInput").value="";save();toast("Заметка сохранена")};
+let selectedColor="#d42b58";$$(".swatch").forEach(b=>b.onclick=()=>{$$(".swatch").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selectedColor=b.dataset.color;$("#weaponBody").style.setProperty("--skin",selectedColor)});
+$("#skinName").oninput=()=>$("#skinLabel").textContent=$("#skinName").value.toUpperCase()||"UNTITLED";
+$("#saveSkin").onclick=()=>{data.presets.push({name:$("#skinName").value.trim()||"UNTITLED",color:selectedColor});save();toast("Пресет сохранён")};
+$("#saveProfile").onclick=()=>{data.name=$("#nickname").value.trim()||"PLAYER";save();toast("Профиль сохранён")};
+$("#soundToggle").onchange=e=>{data.sound=e.target.checked;save()};$("#vibrateToggle").onchange=e=>{data.vibrate=e.target.checked;save()};$("#confirmToggle").onchange=e=>{data.confirm=e.target.checked;save()};
+$("#exportData").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="undoff-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Экспорт подготовлен")};
+$("#clearData").onclick=()=>{if(data.confirm&&!confirm("Удалить все локальные результаты, заметки и пресеты?"))return;data={...defaults,sessions:[],notes:[],presets:[]};save();$("#nickname").value="";toast("Локальные данные очищены")};
+$("#nickname").value=data.name;$("#soundToggle").checked=data.sound;$("#vibrateToggle").checked=data.vibrate;$("#confirmToggle").checked=data.confirm;renderAll();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
